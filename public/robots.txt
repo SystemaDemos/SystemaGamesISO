@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# Prohibir a los buscadores entrar a tu panel de administración
+Disallow: /admin/
+Disallow: /admin/*
+Disallow: /login
