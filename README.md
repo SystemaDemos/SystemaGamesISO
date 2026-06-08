@@ -1,58 +1,67 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# SystemaGamesISO — Plataforma Web Full-Stack & CMS Automatizado de Videojuegos 🎮
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Plataforma web Full-Stack y Sistema de Gestión de Contenidos (CMS) personalizado de nivel de producción, diseñado para la catalogación, automatización de inventario y distribución organizada de software (videojuegos reposteados). Este ecosistema resuelve la problemática de las plataformas de descargas convencionales mediante una interfaz de usuario (UX) limpia, fluida, reactiva y completamente libre de publicidad invasiva o redirecciones engañosas.
 
-## About Laravel
+El proyecto destaca por su robusta arquitectura de dos capas: un portal público altamente optimizado para consultas rápidas y un panel de administración avanzado enfocado en la automatización de procesos backend y el monitoreo del sistema en tiempo real.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## 🚀 Características Clave del Sistema
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### 🔐 Panel Administrativo Avanzado (CMS & Operaciones de Servidor)
+* **Módulo de Automatización Inteligente (`+ Auto`):** Integración de un motor de extracción automatizada de metadatos. Al ingresar el título de un juego, el backend procesa e inyecta dinámicamente:
+  * Descripciones comerciales y etiquetas de categorización.
+  * Portadas oficiales y carruseles de capturas de pantalla de alta resolución.
+  * Tablas relacionales detalladas con los requisitos de hardware mínimos y recomendados (CPU, GPU, RAM, Almacenamiento).
+* **Dashboard Analítico Centralizado:** Panel de control que expone métricas operativas críticas en tiempo real, incluyendo visualizaciones totales del sitio, clics globales en enlaces de descarga, estado de salud del ecosistema y gráficos dinámicos de distribución del catálogo por géneros.
+* **Herramientas de Servidor Ejecutables desde UI:** Abstracción de comandos de consola mediante botones interactivos para operaciones críticas de mantenimiento:
+  * Generación y descarga de respaldos de la base de datos (Database Backups).
+  * Purga automática de la caché de la aplicación y optimización de rutas de Laravel.
+  * Visor e intérprete interactivo de registros de errores (*logs* del sistema).
+* **Control de Inventario y Almacenamiento Estricto:** Tabla administrativa con filtrado reactivo para auditar el catálogo, que calcula automáticamente el peso total en gigabytes (GB) consumido de forma física en el almacenamiento del servidor.
+* **Gestor Multienlace de Servidores de Descarga:** Módulo reactivo para asociar y serializar múltiples espejos de almacenamiento (Mediafire, Mega, etc.) por partes independientes, controlando dinámicamente los estados globales de disponibilidad (*Online / Sin links*) reflejados de inmediato en la UI pública.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### 🖥️ Portal Público (Frontend Dinámico y Reactivo)
+* **Buscador Predictivo Integrado:** Barra de búsqueda optimizada que indexa y filtra títulos al instante sin recargas forzadas.
+* **Clasificación Dual Inteligente:** Sistema de segmentación que organiza el catálogo por géneros clásicos y por perfiles de rendimiento de hardware (*Bajos, Medios y Altos Recursos*).
+* **Fichas Técnicas Dinámicas:** Renderizado modular de la metadata de cada juego, exponiendo de manera limpia las características del software, capturas dinámicas, componentes mínimos exigidos y los contenedores interactivos de descarga en servidores autorizados.
 
-## Learning Laravel
+## 🛠️ Stack Técnico y Arquitectura
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+* **Backend / Lógica de Negocio:** PHP 8.x utilizando el framework **Laravel** (Controladores estructurados, Eloquent ORM para la gestión de modelos relacionales complejas y Middlewares personalizados para la protección estricta de rutas administrativas).
+* **Base de Datos:** MySQL (Diseño relacional optimizado para indexación rápida de registros de juegos, especificaciones técnicas de hardware y enlaces de descarga).
+* **Frontend:** Vistas dinámicas basadas en plantillas **Blade (Laravel)**, combinadas con HTML5 estructural y CSS3 nativo organizado estrictamente bajo la metodología **BEM** (Block, Element, Modifier) para garantizar la modularidad estética y escalabilidad del código visual.
+* **Control de Versiones:** Git / GitHub.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+---
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+## 💻 Instalación y Configuración Local
 
-## Agentic Development
+Si deseas clonar este proyecto y ejecutarlo en tu entorno local, sigue estos pasos:
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+1. **Clonar el repositorio:**
+   ```bash
+   git clone [https://github.com/SystemaDemos/SystemaGamesISO.git](https://github.com/SystemaDemos/SystemaGamesISO.git)
 
-```bash
-composer require laravel/boost --dev
+   2. **Acceder al directorio del proyecto:**
+   ```bash
+   cd SystemaGamesISO
 
-php artisan boost:install
-```
+   3. **Instalar dependencias de PHP mediante Composer:**
+   ```bash
+   composer install
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+   4. **Configurar las variables de entorno:**
+   ```bash
+   cp .env.example .env
 
-## Contributing
+   5. **Generar la clave de encriptación de la aplicación:**
+   ```bash
+   php artisan key:generate
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+   6. **Ejecutar las migraciones de la base de datos:**
+   ```bash
+   php artisan migrate
 
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+   7. **Iniciar el servidor de desarrollo local:**
+   ```bash
+   php artisan serve
+   
