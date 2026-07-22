@@ -78,17 +78,36 @@ class PanelController extends Controller
 
     public function respaldarBaseDatos()
     {
-        // Al usar SQLite (database.sqlite), el respaldo es tan sencillo como duplicar el archivo físico
         try {
-            $pathOriginal = database_path('database.sqlite');
-            $pathDestino = storage_path('app/backups/backup_' . date('Y-m-d_H-i') . '.sqlite');
-
-            // Asegurar que la carpeta de backups exista
-            if (!file_exists(storage_path('app/backups'))) {
-                mkdir(storage_path('app/backups'), 0755, true);
+            $directorioBackup = storage_path('app/backups');
+            if (!file_exists($directorioBackup)) {
+                mkdir($directorioBackup, 0755, true);
             }
 
-            copy($pathOriginal, $pathDestino);
+            $nombreArchivo = 'backup_' . date('Y-m-d_H-i') . '.sql';
+            $rutaDestino = $directorioBackup . '/' . $nombreArchivo;
+
+            $host = env('DB_HOST', '127.0.0.1');
+            $port = env('DB_PORT', '3306');
+            $database = env('DB_DATABASE', 'systema');
+            $username = env('DB_USERNAME', 'root');
+            $password = env('DB_PASSWORD', '');
+
+            $cmd = sprintf(
+                'mysqldump --host=%s --port=%s --user=%s --password=%s %s > %s 2>&1',
+                escapeshellarg($host),
+                escapeshellarg($port),
+                escapeshellarg($username),
+                escapeshellarg($password),
+                escapeshellarg($database),
+                escapeshellarg($rutaDestino)
+            );
+
+            exec($cmd, $salida, $codigoRetorno);
+
+            if ($codigoRetorno !== 0) {
+                throw new \Exception('mysqldump falló: ' . implode("\n", $salida));
+            }
 
             return redirect()->back()->with('success', '¡Base de datos respaldada con éxito en almacenamiento!');
         } catch (\Exception $e) {
